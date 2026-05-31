@@ -1,0 +1,14 @@
+{
+  "tools": [
+    {
+      "name": "rag-search",
+      "description": "Search synthetic source documents"
+    },
+    {
+      "name": "policy-simulation"
+    },
+    {
+      "name": "memo-drafting"
+    }
+  ]
+}

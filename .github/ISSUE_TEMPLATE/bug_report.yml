@@ -1,0 +1,19 @@
+name: Bug report
+description: Bug report for this demo sandbox
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the issue or request without including real sensitive data.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety and data constraints
+      description: Confirm synthetic-only data and any safety implications.
+    validations:
+      required: true

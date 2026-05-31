@@ -1,0 +1,25 @@
+{
+  "name": "murshid",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Evidence-grounded AI policy analysis, legislative drafting, and regulatory simulation sandbox.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "start": "node services/api/server.js",
+    "test": "node --test tests/*.test.js",
+    "lint": "node scripts/lint.js",
+    "build": "node scripts/build.js",
+    "verify": "npm run lint && npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "ai-safety",
+    "arabic",
+    "sandbox",
+    "demo",
+    "murshid"
+  ]
+}

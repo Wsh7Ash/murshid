@@ -1,0 +1,26 @@
+[
+  {
+    "id": "murshid-water",
+    "title": "Synthetic water pricing law note",
+    "lang": "en",
+    "summary": "Any tariff simulation must disclose assumptions, affected groups, uncertainty, and review status."
+  },
+  {
+    "id": "murshid-sme",
+    "title": "Mock SME licensing memo",
+    "lang": "en",
+    "summary": "Policy options compare administrative burden, equity, and compliance impact using demo data."
+  },
+  {
+    "id": "murshid-ai",
+    "title": "Responsible AI procurement guide",
+    "lang": "en",
+    "summary": "Procurement language requires auditability, human review, source citations, and misuse controls."
+  },
+  {
+    "id": "murshid-arabic",
+    "title": "ملخص سياسات تجريبي",
+    "lang": "ar",
+    "summary": "كل المخرجات مسودات غير رسمية وتحتاج إلى مراجعة بشرية ومصادر واضحة."
+  }
+]

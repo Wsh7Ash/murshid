@@ -1,0 +1,39 @@
+{
+  "project": "murshid",
+  "personas": [
+    "Noura Policy Demo",
+    "Water Authority Sandbox",
+    "Consultation Desk Sandbox"
+  ],
+  "policyDocuments": [
+    {
+      "id": "water-pricing",
+      "title": "Water pricing reform brief",
+      "titleAr": "مذكرة إصلاح تسعير المياه",
+      "sourceId": "murshid-water",
+      "topic": "public finance"
+    },
+    {
+      "id": "sme-licensing",
+      "title": "SME licensing simplification",
+      "titleAr": "تبسيط تراخيص الشركات الصغيرة",
+      "sourceId": "murshid-sme",
+      "topic": "economy"
+    },
+    {
+      "id": "ai-procurement",
+      "title": "Responsible AI procurement",
+      "titleAr": "مشتريات الذكاء الاصطناعي المسؤولة",
+      "sourceId": "murshid-ai",
+      "topic": "technology"
+    },
+    {
+      "id": "labor-reform",
+      "title": "Labor-market reform options",
+      "titleAr": "خيارات إصلاح سوق العمل",
+      "sourceId": "murshid-labor",
+      "topic": "labor"
+    }
+  ],
+  "generatedMemos": []
+}
