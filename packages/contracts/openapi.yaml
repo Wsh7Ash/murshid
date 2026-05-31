@@ -1,0 +1,107 @@
+openapi: 3.1.0
+info:
+  title: Murshid Demo API
+  version: 0.1.0
+  description: Evidence-grounded AI policy analysis, drafting, and regulatory simulation sandbox.
+servers:
+  - url: http://localhost:4101/v1
+paths:
+  /v1/policy-documents:
+    get:
+      summary: Murshid GET /v1/policy-documents
+      responses:
+        '200':
+          description: Demo response
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/search:
+    post:
+      summary: Murshid POST /v1/search
+      responses:
+        '200':
+          description: Demo response
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/assistant/query:
+    post:
+      summary: Murshid POST /v1/assistant/query
+      responses:
+        '200':
+          description: Demo response
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/memos/draft:
+    post:
+      summary: Murshid POST /v1/memos/draft
+      responses:
+        '200':
+          description: Demo response
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/memos/{id}/review:
+    post:
+      summary: Murshid POST /v1/memos/{id}/review
+      responses:
+        '200':
+          description: Demo response
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/simulations/regulatory-impact:
+    post:
+      summary: Murshid POST /v1/simulations/regulatory-impact
+      responses:
+        '200':
+          description: Demo response
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/simulations/{id}:
+    get:
+      summary: Murshid GET /v1/simulations/{id}
+      responses:
+        '200':
+          description: Demo response
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/consultations/{id}/synthesize:
+    post:
+      summary: Murshid POST /v1/consultations/{id}/synthesize
+      responses:
+        '200':
+          description: Demo response
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/horizon-alerts/mock:
+    get:
+      summary: Murshid GET /v1/horizon-alerts/mock
+      responses:
+        '200':
+          description: Demo response
+          content:
+            application/json:
+              schema:
+                type: object
+components:
+  schemas:
+    DemoResponse:
+      type: object
+      properties:
+        status:
+          type: string
+        data:
+          type: object

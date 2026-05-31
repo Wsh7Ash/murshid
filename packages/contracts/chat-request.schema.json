@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChatRequest",
+  "type": "object",
+  "properties": {
+    "message": {
+      "type": "string"
+    },
+    "locale": {
+      "enum": [
+        "en",
+        "ar"
+      ]
+    }
+  },
+  "required": [
+    "message"
+  ]
+}

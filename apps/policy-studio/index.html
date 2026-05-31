@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Murshid Demo</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <strong>Murshid</strong>
+      <span>DEMO / بيانات تجريبية</span>
+    </div>
+    <button id="langToggle" type="button" aria-label="Toggle language">AR</button>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">AI Governance and Policy Advisor for Arab Governments</p>
+      <h1>Evidence-grounded AI policy analysis, drafting, and regulatory simulation sandbox.</h1>
+      <p id="summary">Policy analyst searches a synthetic corpus, asks a cited question, drafts a memo, runs a reproducible impact simulation, and marks it for review.</p>
+    </section>
+    <section class="workspace">
+      <div class="panel chat-panel">
+        <h2 data-i18n="assistant">Assistant</h2>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <form id="chatForm">
+          <input id="messageInput" name="message" autocomplete="off" value="Give me a grounded demo answer" />
+          <button type="submit" data-i18n="send">Send</button>
+        </form>
+      </div>
+      <div class="panel">
+        <h2 data-i18n="demoData">Demo Data</h2>
+        <div id="items" class="items"></div>
+      </div>
+      <div class="panel">
+        <h2 data-i18n="audit">Audit</h2>
+        <pre id="audit"></pre>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

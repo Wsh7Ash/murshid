@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChatResponse",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "answered",
+        "refused"
+      ]
+    },
+    "message": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array"
+    },
+    "uncertainty": {
+      "type": "array"
+    },
+    "humanReview": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "message",
+    "sources"
+  ]
+}
