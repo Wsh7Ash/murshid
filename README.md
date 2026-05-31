@@ -1,184 +1,97 @@
-# مرشد (Murshid) - Accessible Indoor Navigation for Malls
+# Murshid
 
-An open-source indoor positioning system using geomagnetic fingerprinting for wheelchair users and visually impaired people to find elevators, accessible restrooms, and quiet rooms in large malls.
+Evidence-grounded AI policy analysis, drafting, and regulatory simulation sandbox.
 
-## 🎯 Purpose
+> DEMO / بيانات تجريبية. This repository is a local sandbox MVP. It is not production software and must not be connected to real sensitive systems.
 
-The Mall of Arabia (Jeddah), The Avenues (Kuwait), Dubai Mall (largest in the world) are labyrinths. GPS fails indoors. Wheelchair users and visually impaired people struggle to find elevators, accessible restrooms, and quiet rooms.
+## Mission and scope
 
-## ✨ Features
+Murshid demonstrates: Policy analyst searches a synthetic corpus, asks a cited question, drafts a memo, runs a reproducible impact simulation, and marks it for review.
 
-- **Multiple Mall Support**: Dubai Mall, The Avenues Kuwait, Mall of Arabia, Abdali Amman
-- **Point of Interest (POI) Database**: Restrooms, elevators, quiet rooms, entrances, shops
-- **Route Calculation**: Simple pathfinding between POIs
-- **Accessibility Options**: Wheelchair routes, elevator preference, quiet routes
-- **Visual Map**: Canvas-based mall visualization
-- **Distance Estimation**: Approximate walking distance and time
-- **Route Instructions**: Step-by-step navigation guidance
-- **POI Filtering**: Filter by type of amenity
-- **RTL Interface**: Arabic right-to-left interface
+The default AI adapter is deterministic and local. External model adapters are documented extension points only.
 
-## 🛠 Tech Stack
+## Architecture
 
-- **Frontend**: HTML5, CSS3, JavaScript (ES6+)
-- **Graphics**: HTML5 Canvas for map rendering
-- **Storage**: Client-side data structure (ready for backend)
-- **UI Framework**: Bootstrap 5
-- **Font**: Amiri (Arabic typography)
+```mermaid
+flowchart LR
+  UI[Policy Studio static UI] --> API[Node.js demo API]
+  API --> AI[AI orchestrator: mock model, RAG, safety]
+  API --> DOMAIN[simulator demo adapter]
+  AI --> DOCS[Synthetic RAG documents]
+  AI --> AUDIT[Audit log]
+  DOMAIN --> DATA[Seeded synthetic JSON]
+```
 
-## 🚀 Usage
+## MVP features
 
-### Running the Application
+- Bilingual English/Arabic static UI with RTL toggle.
+- Versioned HTTP API with health, chat, catalog, workflow, review or approval routes.
+- Deterministic mock AI adapter with RAG citations, safety refusal, uncertainty, and human escalation.
+- Tool allowlist and audit log for every simulated tool action.
+- Synthetic data only, including Noura Policy Demo, Water Authority Sandbox, Consultation Desk Sandbox.
+- Node test suite, lightweight lint/build checks, CI workflow, and Docker Compose files.
 
-Simply open `index.html` in a modern web browser. No server required!
+## Prerequisites
+
+| Tool | Required | Notes |
+| --- | --- | --- |
+| Node.js 22+ | Yes | Uses standard-library ESM and node:test. |
+| Git | Yes | Local repository workflow. |
+| Docker | Optional | Compose file is included, but the app runs without Docker. |
+| GitHub CLI | Optional | Needed only to publish to Wsh7Ash/murshid. |
+
+## One-command local setup
 
 ```bash
-# Option 1: Direct file open
-open index.html
-
-# Option 2: Local server
-python -m http.server 8000
-# Then visit http://localhost:8000
+npm run verify
+npm start
 ```
 
-### Using the Navigator
+Open http://localhost:4101 after starting the server.
 
-1. **Select Mall**: Choose from available malls
-2. **Set Start Point**: Select your current location
-3. **Set Destination**: Choose where you want to go
-4. **Set Preferences**: Check accessibility options
-5. **Calculate Route**: Click to get navigation instructions
-6. **View Map**: See the route on the mall map
-7. **Follow Instructions**: Follow step-by-step guidance
+## Environment variables
 
-## 🌍 Target Regions
+Copy `.env.example` for local overrides. Defaults are safe for local demo mode.
 
-- All five countries
-- Starting with Dubai Mall and Avenues Kuwait
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| PORT | 4101 | API and UI port. |
+| APP_ENV | development | Runtime label. |
+| DEMO_MODE | true | Must remain true for this MVP. |
+| AI_MODEL_ADAPTER | mock | Deterministic local model adapter. |
 
-## 🤝 Contributing
+## API examples
 
-This project welcomes contributions from:
-- Indoor mapping community (geomagnetic datasets)
-- Android/iOS developers (sensor fusion algorithms)
-- GIS volunteers (map their local malls)
-- Accessibility experts (UX improvements)
-- Navigation algorithm developers (advanced pathfinding)
-
-## 📊 Supported Malls
-
-### Dubai Mall (دبي مول)
-- 8 POIs mapped
-- Main entrance, restrooms, elevators, quiet room, shops
-
-### The Avenues Kuwait (أفينيوز الكويت)
-- 8 POIs mapped
-- East and west entrances, accessible restrooms, central elevator
-
-### Mall of Arabia Jeddah (مول العرب)
-- 8 POIs mapped
-- Main and back entrances, gold souq area
-
-### Abdali Amman (عبدالي)
-- 8 POIs mapped
-- Main entrance, parking entrance, family facilities
-
-## 🔮 Future Enhancements
-
-- [ ] Real geomagnetic fingerprinting integration
-- [ ] Magnetometer data recording
-- [ ] Sensor fusion algorithms
-- [ ] Real-time positioning
-- [ ] Voice navigation for visually impaired
-- [ ] Crowd-sourced mapping contributions
-- [ ] Backend for map storage
-- [ ] Mobile app with native sensors
-- [ ] Integration with mall directories
-- [ ] AR navigation overlay
-
-## 📄 License
-
-MIT License - Open source for accessibility
-
-## 🔧 Technical Implementation
-
-### Geomagnetic Fingerprinting
-
-The system is architected for geomagnetic fingerprinting:
-- Each location has unique magnetic signature
-- No beacons or infrastructure required
-- Works on any smartphone with magnetometer
-- Volunteers walk paths to collect data
-- Users are localized against collected maps
-
-### Pathfinding
-
-Current implementation uses simple Euclidean distance. Future versions will implement:
-- A* algorithm for optimal paths
-- Accessibility constraints
-- Elevator/escalator routing
-- Crowd density consideration
-- Real-time updates
-
-### Data Structure
-
-Each mall contains:
-- POI database with coordinates
-- Accessibility information
-- Magnetic fingerprint data (future)
-- Navigation graph (future)
-
-## 🎨 Customization
-
-### Adding New Malls
-
-To add a new mall, modify the `malls` object in `index.html`:
-
-```javascript
-newMall: {
-    name: 'اسم المول',
-    pois: [
-        { id: 1, name: 'اسم النقطة', type: 'restroom', x: 100, y: 100 }
-    ]
-}
+```bash
+curl http://localhost:4101/health
+curl http://localhost:4101/v1/policyDocuments
+curl -X POST http://localhost:4101/v1/assistant/query \
+  -H 'content-type: application/json' \
+  -d '{"message":"Give me a grounded demo answer","locale":"en"}'
 ```
 
-And update the mall selector.
+OpenAPI: [packages/contracts/openapi.yaml](packages/contracts/openapi.yaml)
 
-### Adding New POI Types
+## AI safety and human review
 
-Add new POI types to the type selector and color mapping:
+The assistant refuses requests matching the project safety boundary, returns source citations for grounded answers, records uncertainty, and marks sensitive actions for human review. It cannot access real services, records, payments, patients, learners, or credentials.
 
-```javascript
-const colors = {
-    'newType': '#color'
-};
-```
+## Privacy and compliance limitations
 
-## ♿ Accessibility Features
+This repository uses synthetic local data. See [NOT_FOR_PRODUCTION.md](NOT_FOR_PRODUCTION.md), [docs/security-privacy.md](docs/security-privacy.md), and [docs/ai-safety.md](docs/ai-safety.md).
 
-- Wheelchair-accessible route options
-- Elevator preference
-- Quiet room locations
-- High-contrast visual design
-- Large touch targets
-- Clear visual markers
-- Arabic RTL interface
+## Roadmap
 
-## 📱 Mobile Optimization
+- Policy document citation-quality benchmark
+- Legislative-draft contradiction detection module
+- Public consultation fairness and bias evaluation
+- Regulatory impact simulation calibration guide
+- Anti-surveillance misuse-prevention checklist
 
-The interface is optimized for mobile:
-- Responsive design
-- Large touch targets
-- Simple navigation
-- Clear visual feedback
-- Offline capability (future)
+## Arabic quick start
 
-## 💡 Use Cases
+See [docs/ar/QUICKSTART.md](docs/ar/QUICKSTART.md).
 
-- Wheelchair users finding accessible routes
-- Visually impaired navigating large spaces
-- Parents finding family restrooms
-- Elderly finding elevators
-- Anyone finding specific stores in large malls
-- Emergency evacuation planning
+## Contributing and license
+
+Contributions should preserve demo-only boundaries and tests. Licensed Apache-2.0.
